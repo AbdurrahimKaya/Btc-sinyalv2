@@ -1,52 +1,32 @@
 
-name: BTC Sinyal V2 APK
+import 'package:flutter/material.dart';
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+void main() {
+  runApp(const BtcSignalApp());
+}
 
-permissions:
-  contents: read
+class BtcSignalApp extends StatelessWidget {
+  const BtcSignalApp({super.key});
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Flutter version
-        run: flutter --version
-
-      - name: Create Android platform
-        run: flutter create --platforms=android --project-name btc_sinyal .
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Analyze
-        run: flutter analyze
-
-      - name: Build APK
-        run: flutter build apk --release
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: BTC-Sinyal-V2
-          path: build/app/outputs/flutter-apk/app-release.apk
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'BTC Sinyal V2',
+      theme: ThemeData.dark(),
+      home: const Scaffold(
+        backgroundColor: Color(0xFF080B12),
+        body: Center(
+          child: Text(
+            'BTC SİNYAL V2',
+            style: TextStyle(
+              color: Color(0xFFF0B90B),
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
